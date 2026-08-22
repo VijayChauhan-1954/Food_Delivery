@@ -64,7 +64,6 @@ export default function Checkout() {
         {error && <div className="formError">{error}</div>}
 
         <form className="checkoutForm" onSubmit={placeOrder}>
-          {/* Order bill */}
           <div className="checkoutSummary">
             <div>
               <span>Item total</span>

@@ -14,18 +14,8 @@ import java.util.Optional;
 public interface RestaurantRepository
         extends JpaRepository<Restaurant, Long> {
 
-    /*
-     * Customer/public restaurant listing.
-     * Sirf active + approved restaurants show honge.
-     */
     List<Restaurant> findByActiveTrueAndApprovedTrueOrderByNameAsc();
 
-    /*
-     * Restaurant owner dashboard.
-     *
-     * Removed restaurant ka active = false hota hai,
-     * isliye removed restaurant owner ko dobara show nahi hoga.
-     */
     @Query("""
         select r
         from Restaurant r
@@ -37,43 +27,19 @@ public interface RestaurantRepository
             @Param("owner") User owner
     );
 
-    /*
-     * Owner sirf apne restaurant ko access kar sakta hai.
-     */
     Optional<Restaurant> findByIdAndOwner(
             Long id,
             User owner
     );
 
-    /*
-     * Admin pending restaurants.
-     *
-     * Removed/inactive restaurants ko pending list me nahi dikhana.
-     */
     List<Restaurant> findByActiveTrueAndApprovedFalseOrderByCreatedAtAsc();
 
-    /*
-     * Total ACTIVE restaurants.
-     *
-     * IMPORTANT:
-     * restaurantRepository.count() use nahi karna,
-     * kyunki usme soft-deleted restaurants bhi count ho jayenge.
-     */
     long countByActiveTrue();
 
-    /*
-     * Total ACTIVE + APPROVED restaurants.
-     */
     long countByActiveTrueAndApprovedTrue();
 
-    /*
-     * Total ACTIVE + NOT APPROVED restaurants.
-     */
     long countByActiveTrueAndApprovedFalse();
 
-    /*
-     * Restaurant search.
-     */
     @Query("""
         select r
         from Restaurant r
@@ -91,9 +57,6 @@ public interface RestaurantRepository
             @Param("keyword") String keyword
     );
 
-    /*
-     * Restaurant filtering.
-     */
     @Query("""
         select r
         from Restaurant r
@@ -115,10 +78,6 @@ public interface RestaurantRepository
             @Param("maxDeliveryTime") Integer maxDeliveryTime
     );
 
-    /*
-     * Pagination:
-     * Sirf active + approved restaurants.
-     */
     Page<Restaurant> findByActiveTrueAndApprovedTrue(
             Pageable pageable
     );
